@@ -1,0 +1,25 @@
+name: Monthly Billing Cron
+
+on:
+  schedule:
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      force_generate:
+        description: 'Force generation of monthly bills'
+        required: false
+        default: 'false'
+        type: boolean
+
+jobs:
+  run-billing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Run Monthly Billing Edge Function
+        run: |
+          response=$(curl -sS -f -X POST \
+            "${{ secrets.SUPABASE_URL }}/functions/v1/run-monthly-billing" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -d '{"force_generate": ${{ github.event.inputs.force_generate || false }}}')
+          echo "$response"
