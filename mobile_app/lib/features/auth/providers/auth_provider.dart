@@ -1,5 +1,6 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+﻿import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/supabase_client.dart';
+import '../../../core/notifications/push_notification_service.dart';
 import '../data/auth_repository.dart';
 
 sealed class AuthState {
@@ -70,6 +71,7 @@ class AuthNotifier extends Notifier<AuthState> {
           fullName: fullName,
           phoneOrEmail: phoneOrEmail,
         );
+        await PushNotificationService.syncTokenForUser(session.userId);
       } catch (_) {
         state = const AuthUnauthenticated();
       }
@@ -89,6 +91,7 @@ class AuthNotifier extends Notifier<AuthState> {
         fullName: session.fullName,
         phoneOrEmail: session.phoneOrEmail,
       );
+      await PushNotificationService.syncTokenForUser(session.userId);
     } catch (e) {
       state = AuthError(e.toString());
     }

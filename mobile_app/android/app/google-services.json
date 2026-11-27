@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "298792452699",
+    "project_id": "nexgen-telecommunication-9d225",
+    "storage_bucket": "nexgen-telecommunication-9d225.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:298792452699:android:d203d5c0957b4b7329f57e",
+        "android_client_info": {
+          "package_name": "com.nexgen.telecommunication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_Ob-ArxBv5TFR_-ml65KJ1lZQLNd-zg0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

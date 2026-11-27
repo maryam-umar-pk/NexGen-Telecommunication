@@ -6,12 +6,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/config/env.dart';
+import 'core/notifications/push_notification_service.dart';
 import 'core/network/supabase_client.dart';
 import 'features/settings/providers/theme_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
+  await PushNotificationService.initialize();
 
   if (isSupabaseConfigured) {
     await Supabase.initialize(

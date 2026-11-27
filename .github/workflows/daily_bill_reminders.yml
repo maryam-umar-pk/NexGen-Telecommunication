@@ -1,0 +1,19 @@
+﻿name: Daily Bill Reminders Cron
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-reminders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Send Bill Reminders Edge Function
+        run: |
+          response=$(curl -sS -f -X POST \
+            "${{ secrets.SUPABASE_URL }}/functions/v1/send-bill-reminders" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -d '{}')
+          echo "$response"
