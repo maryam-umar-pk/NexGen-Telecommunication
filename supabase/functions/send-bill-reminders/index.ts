@@ -84,6 +84,7 @@ Deno.serve(async (req) => {
         customers!inner (
           deleted_at,
           profiles (
+            full_name,
             fcm_token
           )
         )
@@ -103,6 +104,7 @@ Deno.serve(async (req) => {
       const customer = Array.isArray(bill.customers) ? bill.customers[0] : bill.customers;
       const profile = Array.isArray(customer?.profiles) ? customer.profiles[0] : customer?.profiles;
       const fcmToken: string | null = profile?.fcm_token ?? null;
+      const customerName: string = profile?.full_name?.trim() || 'Valued Customer';
 
       // Avoid duplicate reminders on the same PKT calendar day
       if (bill.last_reminded_at) {
@@ -120,17 +122,17 @@ Deno.serve(async (req) => {
       let body: string | null = null;
 
       if (daysUntilDue === 2) {
-        title = 'Bill Due in 2 Days';
-        body = `Dear valued customer, your bill for ${bill.package_name_snapshot} of PKR ${bill.amount_pkr} is due in 2 days. Please pay on time.`;
+        title = 'Upcoming Bill Reminder';
+        body = `Salam ${customerName}, your NexGen internet bill of PKR ${bill.amount_pkr} (${bill.package_name_snapshot}) is due in 2 days on ${bill.due_date}. Pay on time to enjoy uninterrupted service.`;
       } else if (daysUntilDue === 1) {
         title = 'Bill Due Tomorrow';
-        body = `Dear valued customer, your bill for ${bill.package_name_snapshot} of PKR ${bill.amount_pkr} is due tomorrow. Please pay on time.`;
+        body = `Salam ${customerName}, friendly reminder: your NexGen bill of PKR ${bill.amount_pkr} (${bill.package_name_snapshot}) is due tomorrow (${bill.due_date}). Please clear your dues on time.`;
       } else if (daysUntilDue === 0) {
         title = 'Bill Due Today';
-        body = `Dear valued customer, your bill for ${bill.package_name_snapshot} of PKR ${bill.amount_pkr} is due today. Please pay on time.`;
+        body = `Salam ${customerName}, your NexGen internet bill of PKR ${bill.amount_pkr} (${bill.package_name_snapshot}) is due today. Please submit your payment to avoid interruption.`;
       } else if (daysUntilDue < 0) {
-        title = 'Overdue Bill Notice';
-        body = `Your bill is overdue (PKR ${bill.amount_pkr}), and if you do not pay, your connection may get suspended.`;
+        title = 'Overdue Bill Alert';
+        body = `Salam ${customerName}, your NexGen bill of PKR ${bill.amount_pkr} is now overdue. Please pay immediately to avoid suspension of your internet connection.`;
       }
 
       if (!body || !fcmToken) {

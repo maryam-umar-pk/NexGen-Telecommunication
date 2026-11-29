@@ -161,7 +161,7 @@ serve(async (req) => {
 
       const email = customer.email && customer.email.trim().length > 0
         ? customer.email.trim()
-        : `${customer.phone}@nextgent.local`
+        : `${customer.phone}@nexgen.local`
 
       const { data: authData, error: authError } = await adminClient.auth.admin.createUser({
         email,
@@ -291,7 +291,7 @@ serve(async (req) => {
     const normalizedPin = pin + '00'
     const email = rawEmail && typeof rawEmail === 'string' && rawEmail.trim().length > 0
       ? rawEmail.trim()
-      : `${phone}@nextgent.local`
+      : `${phone}@nexgen.local`
 
     const { data: authData, error: authError } = await adminClient.auth.admin.createUser({
       email,
